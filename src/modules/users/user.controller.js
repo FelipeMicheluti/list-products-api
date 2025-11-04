@@ -2,6 +2,7 @@ import { makeUserService } from './user.service.js';
 import { ensureAuth } from '../../middlewares/auth.js';
 
 export const makeUserController = () => {
+    
     const service = makeUserService();
     const register = async (req, res, next) => {
         try {
@@ -12,6 +13,7 @@ export const makeUserController = () => {
             });
         } catch (err) { return next(err); }
     };
+
     const login = async (req, res, next) => {
         try {
             const { email, password } = req.body;
@@ -19,9 +21,11 @@ export const makeUserController = () => {
             return res.json(tokens);
         } catch (err) { return next(err); }
     };
+
     // rota protegida via array: [ensureAuth, handler]
     const me = [ensureAuth, async (req, res) => res.json({
         userId: req.user.id
     })];
+    
     return { register, login, me };
 };
